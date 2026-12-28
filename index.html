@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berkeley Humanoid Lite | Robot hình người mã nguồn mở</title>
+<meta name="description" content="Khám phá thiết kế robot Berkeley Humanoid Lite, tải tệp in 3D và tìm hiểu cách huấn luyện, kiểm thử trong Isaac Lab và MuJoCo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="docs/style.css">
+</head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="#top"><svg width="34" height="36" viewBox="0 0 34 36" fill="#fa5323" aria-hidden="true"><path d="M0 7 14 0v12l-5 3v13l-9 5zm34 22-14 7V24l5-3V8l9-5zM12 17l10-6v8l-10 6z"/></svg>Humanoid<span>Lite</span></a>
+<nav><a href="#top">Tổng quan</a><a href="#start">Bắt đầu</a><a href="#source">Mã nguồn</a><a href="#links">Tài liệu</a></nav>
+<a class="git" href="https://github.com/cryptofundsasia-code/humanoid">GitHub ↗</a>
+</div></header>
+<main>
+<section class="wrap hero">
+<div class="intro">
+<small>Robot hình người mã nguồn mở</small>
+<h1>Berkeley<br>Humanoid <em>Lite</em></h1>
+<p>Khám phá cách robot học đi và cầm nắm đồ vật. Berkeley Humanoid Lite sử dụng hộp số mô-đun in 3D và linh kiện phổ biến để bạn có thể tự chế tạo và thử nghiệm.</p>
+<div class="actions"><a class="primary" href="#start">Bắt đầu ngay <b>↓</b></a><a href="https://youtu.be/dIdJGkMDFl4"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"/></svg>Xem video</a></div>
+</div>
+<figure>
+<div class="grid"></div>
+<div class="ring"></div>
+<img src="docs/bhl0.webp" alt="Robot Berkeley Humanoid Lite nhìn chếch từ phía trước" width="900" height="1100">
+<figcaption><button aria-label="Góc trước">←</button><span aria-live="polite">01 / 04 · Góc chéo</span><button aria-label="Góc tiếp theo">→</button></figcaption>
+</figure>
+</section>
+<div class="stats wrap">
+<div><strong>&lt; 5.000 USD</strong>Chi phí theo nhóm phát triển</div>
+<div><strong>22</strong>Khớp quay trong mô hình</div>
+<div><strong>URDF · MJCF · USD</strong>Định dạng mô tả robot</div>
+<div><strong>Python 3.11</strong>Phiên bản theo dự án</div>
+</div>
+<section class="wrap block" id="start">
+<small>Hướng dẫn bắt đầu</small><h2>Bạn muốn thử điều gì?</h2>
+<div class="cards">
+<article><i>01</i><h3>Chế tạo robot</h3><p>Tải bản CAD và tệp in 3D cùng phiên bản. Đối chiếu từng cụm vai, hông và chân với hướng dẫn lắp ráp trước khi in.</p><a href="https://berkeley-humanoid-lite.gitbook.io/docs/releases">Tải bản thiết kế ↗</a></article>
+<article><i>02</i><h3>Huấn luyện dáng đi</h3><p>Sau khi cài Isaac Lab, chạy <code>scripts/list_envs.py</code> để kiểm tra môi trường. Chọn tác vụ <code>Velocity-Berkeley-Humanoid-Lite-v0</code> khi huấn luyện.</p><a href="https://github.com/cryptofundsasia-code/humanoid/blob/main/scripts/rsl_rl/train.py">Xem mã huấn luyện ↗</a></article>
+<article><i>03</i><h3>Kiểm thử với MuJoCo</h3><p>Đối chiếu cấu hình <code>configs/policy_humanoid.yaml</code> với mô hình ONNX trong <code>checkpoints/</code>. Chạy thử bộ điều khiển trong trình mô phỏng thứ hai trước khi dùng robot thật.</p><a href="https://github.com/cryptofundsasia-code/humanoid/blob/main/scripts/sim2sim/play_mujoco.py">Xem mã mô phỏng ↗</a></article>
+</div></section>
+<section class="wrap block" id="source"><small>Mã nguồn</small><h2>Tải dự án về máy</h2>
+<p>Dùng Git để tải cả mô hình robot và bộ điều khiển cấp thấp. Lệnh dưới đây dùng HTTPS cho hai mô-đun phụ nên bạn có thể tải mà không cần khóa SSH.</p>
+<div class="terminal"><button id="copy">Sao chép</button><pre><code>git -c url."https://github.com/".insteadOf=git@github.com: clone --recurse-submodules https://github.com/cryptofundsasia-code/humanoid.git
+cd humanoid</code></pre></div>
+<p>Tiếp theo, <a href="https://berkeley-humanoid-lite.gitbook.io/docs">cài môi trường theo hướng dẫn của dự án ↗</a>. Chạy các tập lệnh từ thư mục gốc của kho.</p>
+<details><summary>Các thư mục trong mã nguồn</summary>
+<ul><li><code>source/berkeley_humanoid_lite/</code> định nghĩa môi trường và tác vụ Isaac Lab.</li><li><code>source/berkeley_humanoid_lite_assets/</code> chứa mô hình robot và công cụ xuất từ Onshape.</li><li><code>source/berkeley_humanoid_lite_lowlevel/</code> chứa mã chạy trên robot thật.</li><li><code>scripts/teleop/</code> chứa công cụ kiểm tra kết nối và điều khiển từ xa.</li></ul></details>
+</section>
+<section class="wrap block" id="links"><small>Tài liệu tham khảo</small><h2>Tìm hiểu sâu hơn</h2>
+<div class="links"><a href="https://lite.berkeley-humanoid.org/">Trang nghiên cứu</a><a href="https://arxiv.org/abs/2504.17249">Bài báo trên arXiv</a><a href="https://berkeley-humanoid-lite.gitbook.io/docs">Hướng dẫn phần cứng và phần mềm</a><a href="https://github.com/cryptofundsasia-code/humanoid/issues">Báo lỗi trên GitHub</a></div></section>
+</main>
+<footer class="wrap">Bản giới thiệu tiếng Việt độc lập · Berkeley Humanoid Lite Project Developers · <a href="https://github.com/cryptofundsasia-code/humanoid/blob/main/LICENCE">Mã nguồn MIT</a><br>Ảnh dựng từ <a href="https://github.com/HybridRobotics/Berkeley-Humanoid-Lite-Assets/tree/fc90fedd008b1e56a22e3c5221548d6b24f49707">mô hình của Hybrid Robotics</a>, đã phối lại màu và ánh sáng · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer>
+<script>
+const labels=['Góc chéo','Mặt trước','Mặt bên','Mặt sau'];
+let view=0;
+document.querySelectorAll('figcaption button').forEach((btn,i)=>btn.onclick=()=>{
+ view=(view+(i?1:3))%4;
+ const pic=document.querySelector('figure img');
+ pic.src='docs/bhl'+view+'.webp';
+ pic.alt='Berkeley Humanoid Lite · '+labels[view];
+ document.querySelector('figcaption span').textContent='0'+(view+1)+' / 04 · '+labels[view];
+});
+const copy=document.querySelector('#copy');
+copy.onclick=async()=>{
+ const code=document.querySelector('pre');
+ try{await navigator.clipboard.writeText(code.textContent);copy.textContent='Đã sao chép'}
+ catch{window.getSelection().selectAllChildren(code);copy.textContent='Đã chọn lệnh'}
+ setTimeout(()=>copy.textContent='Sao chép',2400)
+};
+</script>
+</body></html>
